@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan • Arya & Rifa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap');
+        
+        :root { --accent: #d9b38c; }
+        
+        * { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 300ms; }
+        
+        body { 
+            font-family: 'Inter', system-ui, sans-serif; 
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+        
+        .heading-font { font-family: 'Playfair Display', serif; }
+        
+        .hero-bg {
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+        
+        .background-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            will-change: transform; /* GPU acceleration */
+        }
+        
+        .glass { 
+            background: rgba(15,23,42,0.75); 
+            backdrop-filter: blur(20px); 
+            box-shadow: 0 8px 32px -12px rgb(217 179 140); 
+        }
+        
+        nav { 
+            background: rgba(15,23,42,0.9); 
+            backdrop-filter: blur(20px); 
+            border-bottom: 1px solid rgba(217,179,140,0.2);
+        }
+        
+        .nav-scrolled { 
+            background: rgba(15,23,42,0.95) !important; 
+            box-shadow: 0 4px 20px -4px rgb(217 179 140 / 0.3); 
+        }
+        
+        .mobile-menu { 
+            transform: translateY(-100%); 
+            opacity: 0; 
+            background: #0f172a;
+        }
+        
+        .mobile-menu.open { 
+            transform: translateY(0); 
+            opacity: 1; 
+        }
+        
+        #musicPlayer { 
+            animation: musicFloat 3s ease-in-out infinite; 
+        }
+        
+        @keyframes musicFloat { 
+            0%,100% { transform: translateY(0); } 
+            50% { transform: translateY(-8px); } 
+        }
+        
+        .countdown-digit {
+            font-size: 2.8rem;
+            line-height: 1;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            background: rgba(217,179,140,0.15);
+            backdrop-filter: blur(12px);
+            padding: 10px 14px;
+            border-radius: 14px;
+            color: #fff;
+        }
+        
+        @media (min-width: 640px) { 
+            .countdown-digit { font-size: 3.5rem; padding: 12px 18px; } 
+        }
+        
+        .form-input {
+            background: #1e2937;
+            border: 1px solid #334155;
+            color: #f1f5f9;
+        }
+        
+        .form-input:focus {
+            border-color: #d9b38c;
+            box-shadow: 0 0 0 3px rgba(217,179,140,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 md:px-8 py-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-dove text-[#d9b38c] text-3xl"></i>
+                <h1 class="heading-font text-3xl tracking-[-1px]">Arya &amp; Rifa</h1>
+            </div>
+            <div class="hidden md:flex items-center gap-10 text-sm uppercase tracking-widest font-light">
+                <a href="#home" class="hover:text-[#d9b38c]">Beranda</a>
+                <a href="#our-story" class="hover:text-[#d9b38c]">Cerita Kami</a>
+                <a href="#acara" class="hover:text-[#d9b38c]">Adat &amp; Acara</a>
+                <a href="#lokasi" class="hover:text-[#d9b38c]">Lokasi</a>
+                <a href="#gallery" class="hover:text-[#d9b38c]">Galeri</a>
+                <a href="#rsvp" class="hover:text-[#d9b38c]">Konfirmasi</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="copyLink()" class="hidden sm:flex items-center gap-2 px-6 py-3 rounded-3xl bg-[#d9b38c] hover:bg-[#c9a36b] text-white text-sm font-medium shadow-inner hover:scale-105">
+                    <i class="fa-solid fa-share-nodes"></i> Bagikan
+                </button>
+                <button id="hamburger" onclick="toggleMobileMenu()" class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5">
+                    <span class="block w-6 h-0.5 bg-white"></span>
+                    <span class="block w-6 h-0.5 bg-white"></span>
+                    <span class="block w-6 h-0.5 bg-white"></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu md:hidden px-8 py-6 shadow-2xl">
+            <div class="flex flex-col gap-6 text-center text-lg font-light">
+                <a href="#home" onclick="toggleMobileMenu()" class="py-3 hover:text-[#d9b38c]">Beranda</a>
+                <a href="#our-story" onclick="toggleMobileMenu()" class="py-3 hover:text-[#d9b38c]">Cerita Kami</a>
+                <a href="#acara" onclick="toggleMobileMenu()" class="py-3 hover:text-[#d9b38c]">Adat &amp; Acara</a>
+                <a href="#lokasi" onclick="toggleMobileMenu()" class="py-3 hover:text-[#d9b38c]">Lokasi</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="py-3 hover:text-[#d9b38c]">Galeri</a>
+                <a href="#rsvp" onclick="toggleMobileMenu()" class="py-3 hover:text-[#d9b38c]">Konfirmasi</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MUSIC -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-18.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- FLOATING MUSIC PLAYER -->
+    <div onclick="toggleMusic()" id="musicPlayer" class="fixed bottom-6 right-6 z-[9999] flex items-center gap-3 bg-[#1e2937]/90 backdrop-blur-2xl shadow-2xl px-6 py-4 rounded-3xl cursor-pointer hover:scale-105 border border-[#d9b38c]/30">
+        <i id="musicIcon" class="fa-solid fa-music text-[#d9b38c] text-3xl"></i>
+        <div>
+            <div class="text-sm font-medium">Musik Pernikahan</div>
+            <div id="musicStatus" class="text-xs text-[#d9b38c] flex items-center gap-1">Sedang diputar</div>
+        </div>
+        <i id="playPauseIcon" class="fa-solid fa-pause text-[#d9b38c] text-2xl"></i>
+    </div>
+
+    <!-- HERO DENGAN VIDEO BACKGROUND YANG SUDAH DIOPTIMASI -->
+    <section id="home" class="hero-bg min-h-screen flex items-center relative">
+        <!-- Video Background OPTIMIZED -->
+        <video autoplay loop muted playsinline preload="metadata" 
+               poster="https://picsum.photos/id/1016/2000/1200" 
+               class="background-video">
+            <source src="video background.mp4" type="video/mp4">
+            Browser Anda tidak mendukung video.
+        </video>
+
+        <div class="max-w-6xl mx-auto px-6 md:px-8 text-center text-white z-10 relative">
+            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-xl px-8 py-3 rounded-3xl mb-8 text-sm tracking-[1.5px] font-light">Bismillahirrahmanirrahim</div>
+            <h1 class="heading-font text-7xl md:text-[5.5rem] leading-none tracking-[-2px] mb-6">Arya<br>&amp;<br>Rifa</h1>
+            <p class="text-2xl md:text-3xl font-light opacity-90 mb-12">Dengan penuh cinta dan doa,<br>kami mengundang Anda menyaksikan ikatan suci kami</p>
+            
+            <div class="max-w-lg mx-auto glass rounded-3xl p-8 mb-16">
+                <p class="uppercase text-xs tracking-widest text-[#d9b38c] mb-1">Putra dari</p>
+                <p class="text-xl">Bapak [Nama Ayah Arya Lengkap] &amp; Ibu [Nama Ibu Arya Lengkap]</p>
+                <div class="my-6 h-px bg-white/30"></div>
+                <p class="uppercase text-xs tracking-widest text-[#d9b38c] mb-1">Putri dari</p>
+                <p class="text-xl">Bapak [Nama Ayah Rifa Lengkap] &amp; Ibu [Nama Ibu Rifa Lengkap]</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-12">
+                <div class="glass rounded-3xl px-12 py-9 w-full max-w-md">
+                    <p class="text-xs tracking-[2px] uppercase mb-8 opacity-80 text-center">Hitung Mundur Hari Bahagia</p>
+                    <div id="countdown" class="flex items-center justify-center gap-4 text-white">
+                        <div class="flex flex-col items-center"><div id="days" class="countdown-digit">88</div><div class="text-xs mt-1">HARI</div></div>
+                        <div class="text-4xl text-white/70">:</div>
+                        <div class="flex flex-col items-center"><div id="hours" class="countdown-digit">12</div><div class="text-xs mt-1">JAM</div></div>
+                        <div class="text-4xl text-white/70">:</div>
+                        <div class="flex flex-col items-center"><div id="minutes" class="countdown-digit">34</div><div class="text-xs mt-1">MENIT</div></div>
+                        <div class="text-4xl text-white/70">:</div>
+                        <div class="flex flex-col items-center"><div id="seconds" class="countdown-digit">56</div><div class="text-xs mt-1">DETIK</div></div>
+                    </div>
+                </div>
+
+                <div class="text-left max-w-xs">
+                    <div class="flex gap-4 items-start">
+                        <i class="fa-solid fa-calendar text-4xl text-[#d9b38c]"></i>
+                        <div>
+                            <p class="text-sm">Sabtu, 10 Oktober 2026</p>
+                            <p class="text-4xl heading-font font-light">14:00 WIB</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#rsvp" class="mt-20 inline-flex items-center gap-4 bg-white text-[#0f172a] hover:bg-[#d9b38c] hover:text-white px-10 py-6 rounded-3xl text-xl font-medium shadow-2xl hover:scale-105">
+                Konfirmasi Kehadiran Anda <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- UCAPAN PEMBUKA -->
+    <section class="py-20 bg-[#1e2937]">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-3 text-[#d9b38c] mb-6">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span class="uppercase tracking-widest text-sm">Ucapan Pembuka</span>
+            </div>
+            <h2 class="heading-font text-4xl md:text-5xl leading-tight">
+                Assalamu'alaikum Warahmatullahi Wabarakatuh
+            </h2>
+            <p class="mt-8 text-lg md:text-xl text-slate-300 max-w-2xl mx-auto">
+                Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami. 
+                Semoga kehadiran dan doa restu dari Bapak/Ibu/Saudara/i menjadi berkah bagi kami berdua.
+            </p>
+            <p class="mt-10 text-[#d9b38c] text-sm">— Arya &amp; Rifa</p>
+        </div>
+    </section>
+
+    <!-- LOKASI + GOOGLE MAP (ukuran kecil) -->
+    <section id="lokasi" class="py-24 bg-[#1e2937]">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-header heading-font text-5xl text-center mb-8 text-white">Lokasi Acara</h2>
+            <div class="text-center mb-8">
+                <p class="text-[#d9b38c] text-xl">[Nama Tempat / Masjid / Ballroom Lengkap]</p>
+                <p class="text-slate-400">[Alamat lengkap, Osaka, Jepang]</p>
+            </div>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3325.0!2d135.502!3d34.693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6000e0d5f5f5f5f5%3A0x0!2zMzfCsDQyJzM1LjUiTiAxMzXCsDMwJzAwLjAiRQ!5e0!3m2!1sen!2sjp!4v1730000000000" 
+                    width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- ADAT ACARA + FOTO BESAR -->
+    <section id="acara" class="py-24 bg-[#1e2937]">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-header heading-font text-5xl text-center mb-16 text-white">Mempelai &amp; Adat Acara</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://picsum.photos/id/1016/1200/800" alt="Mempelai Arya & Rifa" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-12">
+                    <div class="flex gap-8 items-start">
+                        <div class="w-14 h-14 bg-[#d9b38c] text-[#0f172a] rounded-3xl flex items-center justify-center text-3xl flex-shrink-0">💍</div>
+                        <div class="flex-1">
+                            <h3 class="text-3xl heading-font">Akad Nikah</h3>
+                            <p class="text-sm text-[#d9b38c]">08.00 WIB</p>
+                            <p class="mt-2 text-slate-300">Ijab kabul, penyerahan mas kawin, dan doa restu keluarga.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 items-start">
+                        <div class="w-14 h-14 bg-[#d9b38c] text-[#0f172a] rounded-3xl flex items-center justify-center text-3xl flex-shrink-0">🕌</div>
+                        <div class="flex-1">
+                            <h3 class="text-3xl heading-font">Khotbah Nikah &amp; Doa Bersama</h3>
+                            <p class="text-sm text-[#d9b38c]">08.30 WIB</p>
+                            <p class="mt-2 text-slate-300">Khotbah singkat dan doa restu dari kedua orang tua serta keluarga besar.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 items-start">
+                        <div class="w-14 h-14 bg-[#d9b38c] text-[#0f172a] rounded-3xl flex items-center justify-center text-3xl flex-shrink-0">🍽️</div>
+                        <div class="flex-1">
+                            <h3 class="text-3xl heading-font">Walimatul ‘Urs &amp; Resepsi</h3>
+                            <p class="text-sm text-[#d9b38c]">14.00 WIB</p>
+                            <p class="mt-2 text-slate-300">Penerimaan tamu, sesi foto, dan hidangan istimewa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI 5 FOTO KENANGAN -->
+    <section id="gallery" class="py-24 bg-[#0f172a]">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-header heading-font text-5xl text-center mb-16 text-white">Galeri Kenangan Kami</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+<img src="foto 1.jpg" class="aspect-square rounded-3xl object-cover shadow-2xl hover:scale-105 transition-transform" alt="Foto kenangan 1">
+<img src="foto 3.jpg" class="aspect-square rounded-3xl object-cover shadow-2xl hover:scale-105 transition-transform" alt="Foto kenangan 2">
+<img src="foto 4.jpg" class="aspect-square rounded-3xl object-cover shadow-2xl hover:scale-105 transition-transform" alt="Foto kenangan 3">
+<img src="foto 5.jpg" class="aspect-square rounded-3xl object-cover shadow-2xl hover:scale-105 transition-transform" alt="Foto kenangan 4">
+<img src="kenangan.jpg" class="aspect-square rounded-3xl object-cover shadow-2xl hover:scale-105 transition-transform" alt="Foto kenangan 5">
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM GABUNGAN -->
+    <section id="rsvp" class="py-24 bg-[#1e2937]">
+        <div class="max-w-2xl mx-auto px-6">
+            <h2 class="heading-font text-5xl text-center mb-8">Konfirmasi Kehadiran &amp; Ucapan</h2>
+            <form id="combinedForm" class="glass rounded-3xl p-8 md:p-10 space-y-8">
+                <div>
+                    <label class="block text-sm mb-2 text-slate-300">Nama Lengkap</label>
+                    <input type="text" id="guestName" required placeholder="Masukkan nama Anda" class="form-input w-full px-6 py-5 rounded-3xl text-lg">
+                </div>
+                <div>
+                    <label class="block text-sm mb-2 text-slate-300">Kehadiran</label>
+                    <div class="flex gap-4">
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="attendance" value="Hadir" checked class="peer hidden">
+                            <div class="peer-checked:bg-[#d9b38c] peer-checked:text-[#0f172a] border-2 border-[#d9b38c] rounded-3xl py-6 text-center text-xl font-medium">Hadir</div>
+                        </label>
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="attendance" value="Tidak Hadir" class="peer hidden">
+                            <div class="peer-checked:bg-[#d9b38c] peer-checked:text-[#0f172a] border-2 border-[#d9b38c] rounded-3xl py-6 text-center text-xl font-medium">Tidak Hadir</div>
+                        </label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm mb-2 text-slate-300">Jumlah Orang</label>
+                        <input type="number" id="guestCount" value="1" min="1" class="form-input w-full px-6 py-5 rounded-3xl text-lg">
+                    </div>
+                    <div>
+                        <label class="block text-sm mb-2 text-slate-300">Nomor WA (opsional)</label>
+                        <input type="tel" id="guestPhone" placeholder="081234567890" class="form-input w-full px-6 py-5 rounded-3xl text-lg">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm mb-2 text-slate-300">Ucapan / Doa untuk Arya &amp; Rifa</label>
+                    <textarea id="guestMessage" rows="5" placeholder="Tulis ucapan dan doa Anda di sini..." class="form-input w-full px-6 py-5 rounded-3xl text-lg resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-7 bg-[#d9b38c] hover:bg-[#c9a36b] text-[#0f172a] rounded-3xl text-2xl font-medium flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Kirim Konfirmasi &amp; Ucapan
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- QR CODE REKENING -->
+    <section id="rekening" class="py-24 bg-[#1e2937]">
+        <div class="max-w-2xl mx-auto px-6 text-center">
+            <h2 class="heading-font text-5xl mb-4">Kirim Hadiah / Amplop Digital</h2>
+            <p class="text-slate-400 mb-10">Terima kasih atas doa dan hadiahnya. Silakan scan QR Code atau transfer ke rekening berikut:</p>
+            <div class="glass rounded-3xl p-8">
+                <img src="https://via.placeholder.com/320x320/1e2937/d9b38c?text=QR+REKENING" 
+                     alt="QR Code Rekening" 
+                     class="mx-auto rounded-2xl shadow-2xl mb-6">
+                <div class="text-left max-w-xs mx-auto">
+                    <p class="text-[#d9b38c] text-sm mb-1">Bank</p>
+                    <p class="text-2xl font-medium">BCA • 1234567890</p>
+                    <p class="text-slate-400">a.n. Arya [Nama Lengkap]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#020617] text-white py-20 text-center">
+        <i class="fa-solid fa-dove text-[#d9b38c] text-5xl mb-6"></i>
+        <p class="heading-font text-4xl">InsyaAllah kami akan menikah</p>
+        <p class="mt-4 opacity-70">Semoga Allah menjadikan pernikahan kami penuh berkah dan barokah</p>
+    </footer>
+
+    <script>
+        // Music
+        let bgMusic = null;
+        let isPlaying = false;
+        function initMusic() {
+            bgMusic = document.getElementById('bgMusic');
+            bgMusic.volume = 0.35;
+            bgMusic.muted = true;
+            bgMusic.play().catch(() => {});
+        }
+        function toggleMusic() {
+            if (!bgMusic) return;
+            if (bgMusic.muted) bgMusic.muted = false;
+            isPlaying = !isPlaying;
+            isPlaying ? bgMusic.play() : bgMusic.pause();
+            document.getElementById('playPauseIcon').classList.toggle('fa-pause', isPlaying);
+            document.getElementById('playPauseIcon').classList.toggle('fa-play', !isPlaying);
+        }
+
+        // Navbar & Mobile
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('nav-scrolled', window.scrollY > 80);
+        });
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+        }
+
+        // Countdown
+        function startCountdown() {
+            const target = new Date("2026-10-10T14:00:00").getTime();
+            setInterval(() => {
+                const diff = target - Date.now();
+                if (diff < 0) return;
+                document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+                document.getElementById("hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+                document.getElementById("minutes").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                document.getElementById("seconds").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+            }, 1000);
+        }
+
+        // Form
+        function handleCombinedForm(e) {
+            e.preventDefault();
+            const name = document.getElementById("guestName").value || "Tamu";
+            alert(`✅ Terima kasih ${name}!\nKonfirmasi kehadiran dan ucapan Anda telah tercatat.`);
+            e.target.reset();
+        }
+
+        window.onload = () => {
+            initMusic();
+            startCountdown();
+            document.getElementById("combinedForm").addEventListener("submit", handleCombinedForm);
+            console.log('%cWebsite Arya & Rifa – Video background sudah dioptimasi!', 'color:#d9b38c; font-size:14px;');
+        };
+    </script>
+</body>
+</html>
